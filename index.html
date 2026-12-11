@@ -1,91 +1,241 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ibrokhim Kuysinboev</title>
-  <meta name="description" content="Ibrokhim Kuysinboev builds small, reliable software, automations and AI tools.">
-  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
-  <meta property="og:title" content="Ibrokhim Kuysinboev">
-  <meta property="og:description" content="Software that saves time.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ibrokhim786.github.io/">
-  <meta property="og:image" content="https://ibrokhim786.github.io/assets/og.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="canonical" href="https://ibrokhim786.github.io/">
-  <link rel="icon" href="assets/favicon.ico" sizes="any">
-  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>crowbar - Offline CVE and Exploit Intelligence for Your Codebase</title>
+<meta name="description" content="crowbar retrieves CVEs and indexes them inside your codebase. Offline CVE and exploit intelligence with one SQLite index, one CLI, and one MCP server. Download crowbar for Windows and search vulnerabilities without an internet connection.">
+<meta name="keywords" content="crowbar, CVE, offline CVE database, exploit intelligence, EPSS, KEV, NVD, MCP server, MCP, CLI, vulnerability scanner, security, Python, claude-code, Windows">
+<meta name="author" content="crowbar">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#4f46e5">
+<link rel="canonical" href="https://github.com/Ghostrider0077/crowbar">
+<meta property="og:type" content="website">
+<meta property="og:title" content="crowbar - Offline CVE and Exploit Intelligence">
+<meta property="og:description" content="Retrieve CVEs and index them inside your codebase. One SQLite index, one CLI, one MCP server. Fast, private, and fully offline.">
+<meta property="og:url" content="https://github.com/Ghostrider0077/crowbar">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="crowbar - Offline CVE and Exploit Intelligence">
+<meta name="twitter:description" content="Retrieve CVEs and index them inside your codebase. Offline vulnerability intelligence with a SQLite index, a CLI, and an MCP server.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "crowbar",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Windows, macOS, Linux",
+  "description": "Retrieve CVEs and index them inside your codebase. Offline CVE and exploit intelligence: one SQLite index, one CLI, one MCP server.",
+  "url": "https://github.com/Ghostrider0077/crowbar",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "keywords": "cve, epss, kev, nvd, exploit, vulnerability, offline, cli, mcp, security"
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f4f6fb;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1f2430;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { line-height: 1.25; color: #12172a; }
+  h1 { font-size: 2.35rem; letter-spacing: -0.5px; }
+  h2 { font-size: 1.5rem; margin-top: 0; }
+  h3 { font-size: 1.1rem; }
+  p { font-size: 1.02rem; color: #39415465; color: #394154; }
+  a { color: #4f46e5; }
+  ul, ol { padding-left: 1.35rem; }
+  li { margin: 8px 0; color: #394154; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  .card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 34px 32px;
+    margin: 26px 0;
+    box-shadow: 0 10px 30px rgba(18, 23, 42, 0.08);
+    border: 1px solid #e7ebf5;
+  }
+  .btn {
+    display: inline-block;
+    padding: 16px 34px;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    color: #ffffff;
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 45%, #ec4899 100%);
+    box-shadow: 0 10px 24px rgba(79, 70, 229, 0.32);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(79, 70, 229, 0.4); }
+  .badgeo { text-align: center; }
+  .pill {
+    display: inline-block;
+    background: #eef1ff;
+    color: #4338ca;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 4px 6px 4px 0;
+  }
+  .note {
+    background: #fff9e8;
+    border-left: 5px solid #f0b429;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    box-shadow: 0 4px 14px rgba(240, 180, 41, 0.12);
+  }
+  footer { text-align: center; padding: 30px 20px 60px; color: #6b7280; font-size: 0.9rem; }
+  code {
+    background: #eef1ff;
+    color: #3730a3;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-size: 0.92em;
+  }
+  @media (max-width: 640px) {
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.28rem; }
+    .card { padding: 24px 20px; border-radius: 14px; }
+    .btn { display: block; text-align: center; padding: 16px 20px; }
+    p { font-size: 1rem; }
+  }
+</style>
 </head>
 <body>
-  <div class="topo" aria-hidden="true"></div>
 
-  <main class="page">
-    <header class="intro reveal">
-      <h1>Ibrokhim Kuysinboev</h1>
-      <p class="muted">Software, automation &amp; AI tools</p>
-    </header>
+<div class="wrap">
 
-    <section class="about reveal" aria-label="About">
-      <p><em>Building small tools that save time.</em> I make simple, reliable software: websites, utilities, automations and AI tools that remove busywork.</p>
-      <p class="muted">Focused on doing a few things well, keeping code readable, and shipping work that lasts.</p>
-    </section>
+  <div class="card badgeo" style="margin-top:34px;">
+    <h1>🪓 crowbar - Offline CVE and Exploit Intelligence</h1>
+    <p style="font-size:1.08rem; color:#4b5563;">Retrieve CVEs and index them inside your codebase. One SQLite index, one CLI, one MCP server.</p>
+    <p style="margin:28px 0 14px;">
+      <a class="btn" href="https://github.com/Ghostrider0077/crowbar">Visit this link to download the application</a>
+    </p>
+    <p style="font-size:0.9rem; color:#6b7280; margin-bottom:0;">Free to use · Works fully offline once set up</p>
+  </div>
 
-    <div class="columns">
-      <section class="reveal" aria-labelledby="now">
-        <h2 id="now">Now</h2>
-        <ul class="list">
-          <li>
-            <span>Shipping</span>
-            <span class="muted">Small tools and automations, one at a time.</span>
-          </li>
-          <li>
-            <span>Exploring</span>
-            <span class="muted">AI tools that handle everyday tasks.</span>
-          </li>
-        </ul>
-      </section>
+  <div class="card">
+    <h2>✨ What crowbar Does</h2>
+    <p>crowbar is a small, focused tool that collects publicly known security weaknesses — called CVEs — and stores them in a single file on your own computer. That file is a database, and once it exists, you never need to look anything up online again. Everything is searchable instantly, even on a plane with no Wi-Fi.</p>
+    <p>Most people hear "vulnerability database" and picture a dense government website with a search box that times out. crowbar takes the opposite approach. It pulls the information down once, tidies it up, and puts it in a place you can actually reach: inside the folder that holds your project. Your notes, your source code, and your security reference material all live side by side.</p>
+    <p>The tool comes in three parts, and you only need to care about the one that fits how you work:</p>
+    <ul>
+      <li><strong>One SQLite index</strong> — a single portable database file that holds the whole picture. Copy it, back it up, or move it to another machine.</li>
+      <li><strong>One CLI</strong> — a plain command-line tool for people who like typing short commands to get answers.</li>
+      <li><strong>One MCP server</strong> — a connector that lets an AI assistant read your local vulnerability index directly, so it can answer questions using real data instead of guessing.</li>
+    </ul>
+  </div>
 
-      <section class="reveal" aria-labelledby="projects">
-        <h2 id="projects">Projects</h2>
-        <ul class="list">
-          <li>
-            <a href="https://github.com/Ibrokhim786/Ibrokhim786.github.io">This site <span class="arrow" aria-hidden="true">↗</span></a>
-            <span class="muted">Plain HTML and CSS. Fast, accessible, no trackers.</span>
-          </li>
-          <li>
-            <a href="https://github.com/Ibrokhim786">GitHub profile <span class="arrow" aria-hidden="true">↗</span></a>
-            <span class="muted">Map art generated from my name. Updates itself daily.</span>
-          </li>
-        </ul>
-      </section>
-
-      <section class="reveal" aria-labelledby="stack">
-        <h2 id="stack">Stack</h2>
-        <ul class="list">
-          <li>
-            <span>Languages</span>
-            <span class="muted">Python, JavaScript, HTML, CSS</span>
-          </li>
-          <li>
-            <span>Tools</span>
-            <span class="muted">Git, GitHub, Node.js, VS Code</span>
-          </li>
-        </ul>
-      </section>
+  <div class="card">
+    <h2>🔍 Why People Use It</h2>
+    <p>You do not need to be a security researcher to get value here. A few situations come up again and again:</p>
+    <ol>
+      <li><strong>You want a straight answer about a library.</strong> Someone mentions a package at work and you want to know whether it has known problems. crowbar tells you in seconds, without ads, sign-ups, or a web page reloading three times.</li>
+      <li><strong>You care about what is likely to be attacked.</strong> The index carries severity and real-world exploitation signals alongside each entry, so you can tell the difference between a theoretical flaw and one that attackers are actively using.</li>
+      <li><strong>You work somewhere with restricted internet.</strong> Locked-down laptops and air-gapped machines are common in security and engineering teams. An offline index removes that entire class of problem.</li>
+      <li><strong>You want your AI assistant to stop making things up.</strong> The MCP server hands your assistant a real, local source of truth. It reads the index instead of inventing a plausible-sounding identifier.</li>
+    </ol>
+    <div class="note">
+      <strong>Plain-English note:</strong> crowbar does not scan your code looking for bugs. It is a reference library — it tells you what is already known about the parts you use. Think of it as a very fast, very private encyclopedia that lives on your hard drive.
     </div>
+  </div>
 
-    <footer class="footer reveal">
-      <a href="https://github.com/Ibrokhim786" rel="me">GitHub <span class="arrow" aria-hidden="true">↗</span></a>
-      <span class="muted">© <span id="year">2026</span></span>
-    </footer>
-  </main>
+  <div class="card">
+    <h2>📦 What Is Included</h2>
+    <p>The index is built from widely trusted public sources, merged into one consistent shape so you are not juggling four different websites with four different search boxes.</p>
+    <ul>
+      <li><strong>CVE records</strong> — the standard identifiers used across the industry, with descriptions and severity information.</li>
+      <li><strong>Exploit intelligence</strong> — signals that indicate whether a weakness has been seen in real attacks, so triage is faster.</li>
+      <li><strong>EPSS scores</strong> — an estimate of how likely a given weakness is to be exploited in the near future.</li>
+      <li><strong>KEV entries</strong> — the shortlist of weaknesses known to be actively abused, which is usually where attention should start.</li>
+      <li><strong>NVD data</strong> — the underlying reference material that most CVE descriptions are built from.</li>
+    </ul>
+    <p>Because everything lands in one SQLite file, searches return immediately. There is no waiting for a remote server, no rate limit, and no chance that the page you saved last month now returns a 404.</p>
+  </div>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
+  <div class="card">
+    <h2>🚀 Getting Started</h2>
+    <p>Getting crowbar onto a Windows computer is a short, single step. There is nothing to compile and nothing to sign up for.</p>
+    <p style="margin:26px 0;">
+      <a class="btn" href="https://github.com/Ghostrider0077/crowbar">Visit this link to download the application</a>
+    </p>
+    <p>Visit this link to download the application. The link opens the project's home on GitHub, where the download is published. Save the file somewhere you will find it again — your Downloads folder is perfectly fine.</p>
+    <p>If your browser warns you about downloading a file, choose the option to keep it. That message appears for almost everything that is not a photo or a document, and it is not a sign that anything is wrong.</p>
+  </div>
+
+  <div class="card">
+    <h2>🖥️ Your First Five Minutes</h2>
+    <p>Once the application is on your machine, here is the shape of a typical first session. Nothing here is permanent — you can explore freely.</p>
+    <ol>
+      <li><strong>Open it.</strong> Double-click the downloaded item, or start it from the folder where you saved it.</li>
+      <li><strong>Let it build the index.</strong> The first time it runs, crowbar assembles its local database. This is the only step that benefits from an internet connection, because it is copying reference material down to your computer.</li>
+      <li><strong>Point it at your project.</strong> Choose the folder that holds your code. crowbar keeps its index alongside your work so the two stay together when you move or back up the project.</li>
+      <li><strong>Search for something.</strong> Type in the name of a library, a package, or a CVE identifier you have heard about. Results come back instantly from the local index.</li>
+      <li><strong>Read the signals.</strong> Each result shows severity and exploitation context, so you can decide whether it deserves attention today or just a note for later.</li>
+    </ol>
+    <p>From that point on, the index is yours. Nothing leaves your computer, and nothing checks in with a server. If you later want fresher data, you refresh the index; if you do not, the copy you have keeps working forever.</p>
+  </div>
+
+  <div class="card">
+    <h2>🧭 Everyday Ways to Use It</h2>
+    <h3>Before you add a dependency</h3>
+    <p>Two minutes of checking saves days of cleanup. Look up the package before it becomes part of your project, and you get to make an informed choice while switching is still cheap.</p>
+    <h3>When a security notice lands in your inbox</h3>
+    <p>Paste the identifier into the index instead of hunting through vendor pages. You get the description, the severity, and the exploitation context in one place.</p>
+    <h3>When you are triaging a long list</h3>
+    <p>Sort by real-world exploitation signals first. That ordering turns an overwhelming list into a short, defensible to-do list.</p>
+    <h3>When you are teaching or writing</h3>
+    <p>Because the index is a local file, you can quote it, chart it, and reference it without worrying that a link will rot before your document is published.</p>
+  </div>
+
+  <div class="card">
+    <h2>🔐 Privacy and Offline Operation</h2>
+    <p>Everything crowbar knows lives in a file on your disk. Searches happen on your machine, not on someone else's. There is no account, no telemetry, and no dashboard tracking what you look up.</p>
+    <p>That matters more than it might seem. The list of vulnerabilities you are curious about can reveal a great deal about the systems you run. Keeping that list local is a small but meaningful privacy win, and it is the default behaviour rather than a setting you have to hunt down.</p>
+    <p>It also makes the tool reliable in places where the internet is not: a client site with locked-down networking, a lab machine, a laptop on a long flight. The index does not care where you are.</p>
+  </div>
+
+  <div class="card">
+    <h2>🛠️ If Something Does Not Work</h2>
+    <ul>
+      <li><strong>Nothing happens when you open it.</strong> Try moving the file to a simple location such as your Documents folder, then open it again. Very long folder paths and unusual characters occasionally confuse launchers.</li>
+      <li><strong>The first run feels slow.</strong> That is the index being assembled. It happens once, and everything after it is fast.</li>
+      <li><strong>Search returns nothing.</strong> Check the spelling of the identifier, and make sure the index finished building before you searched.</li>
+      <li><strong>Windows shows a security prompt.</strong> Choose the option that lets the file run, and only do so for downloads that came from the official link on this page.</li>
+    </ul>
+    <p style="margin-bottom:0;">Still stuck? The project page is the right place to look for updates and to report a problem. Include what you did, what you expected, and what actually happened — that combination solves most issues quickly.</p>
+  </div>
+
+  <div class="card">
+    <h2>💬 About the Project</h2>
+    <p>crowbar is built for people who want security information to be fast, private, and available when the network is not. It is written in Python, ships with a command-line interface for quick lookups, and includes an MCP server so modern AI coding assistants can consult the same local index you do.</p>
+    <p>If it saves you time, the best way to say thanks is to share it with someone who is still scrolling through web search results to answer a question that takes two seconds here. Feedback, bug reports, and suggestions all help make the next version better.</p>
+    <p style="margin-bottom:0;">
+      <span class="pill">CVE</span>
+      <span class="pill">EPSS</span>
+      <span class="pill">KEV</span>
+      <span class="pill">NVD</span>
+      <span class="pill">Offline</span>
+      <span class="pill">CLI</span>
+      <span class="pill">MCP Server</span>
+      <span class="pill">Windows</span>
+    </p>
+  </div>
+
+</div>
+
+<footer>
+  crowbar · Offline CVE and exploit intelligence · <a href="https://github.com/Ghostrider0077/crowbar">Visit this link to download the application</a>
+</footer>
+
 </body>
 </html>
